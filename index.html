@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.ME HALAL BEEF</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#f8f3e8;font-family:Arial,sans-serif}
+header{background:#080808;text-align:center;padding:30px 15px;border-bottom:1px solid #b99a52}
+.logo{font-size:27px;font-weight:bold;color:#d9bd75;letter-spacing:2px}
+.sub{color:#c9c0ad;font-size:13px;margin-top:8px}
+main{max-width:950px;margin:auto;padding:20px 15px}
+h2{color:#d9bd75;font-size:20px}
+.intro{text-align:center;padding:15px 0 20px}
+.search{width:100%;padding:13px;border-radius:8px;border:1px solid #b99a52;background:#222;color:white;font-size:16px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:15px 0}
+.categories button{white-space:nowrap;background:#29251d;color:#e5cf91;border:1px solid #9b8048;padding:10px 14px;border-radius:20px}
+.categories button.active{background:#b99a52;color:#111}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:#201e19;border:1px solid #51452e;border-radius:10px;padding:15px}
+.product h3{font-size:16px;color:#ead49a;margin:0 0 8px}
+.product p{font-size:13px;color:#c9c0ad;margin:5px 0}
+.price{color:#e5c574;font-weight:bold;margin:12px 0}
+.product button{width:100%;padding:10px;background:#b99a52;border:0;border-radius:6px;font-weight:bold;color:#111}
+footer{text-align:center;padding:25px;color:#b9ad93;font-size:12px}
+@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">B.ME HALAL BEEF</div>
+  <div class="sub">เนื้อวัวคุณภาพ • อาหารแช่แข็ง • ฮาลาล</div>
+</header>
+<main>
+  <section class="intro">
+    <h2>รายการสินค้าของเรา</h2>
+    <p>เลือกชมสินค้า แล้วสอบถามรายละเอียดได้ทางแชต</p>
+  </section>
+
+  <input class="search" id="search" placeholder="ค้นหาสินค้า เช่น ริบอาย, เนื้อบด..." oninput="render()">
+
+  <div class="categories" id="categories"></div>
+  <div class="products" id="products"></div>
+</main>
+<footer>
+  B.ME HALAL BEEF<br>
+  ขอบคุณที่ไว้วางใจและอุดหนุนร้านของเรา
+</footer>
+
+<script>
+const items = [
+  {name:"เนื้อโคขุนสด",category:"เนื้อวัวสด"},
+  {name:"เสือร้องไห้",category:"เนื้อวัวสด"},
+  {name:"ใบพาย",category:"เนื้อวัวสด"},
+  {name:"ริบอาย B",category:"เนื้อสไลซ์"},
+  {name:"เสือร้องไห้สไลซ์",category:"เนื้อสไลซ์"},
+  {name:"เสือออสสไลซ์",category:"เนื้อสไลซ์"},
+  {name:"ริบอายสเต๊ก",category:"เนื้อสเต๊ก"},
+  {name:"สันนอกสเต๊ก",category:"เนื้อสเต๊ก"},
+  {name:"ทีโบน",category:"เนื้อสเต๊ก"},
+  {name:"เนื้อบด A",category:"เนื้อบดและแปรรูป"},
+  {name:"เนื้อบด B",category:"เนื้อบดและแปรรูป"},
+  {name:"เนื้อโคขุนเสียบไม้",category:"เนื้อบดและแปรรูป"},
+  {name:"ไก่แช่แข็ง",category:"อาหารแช่แข็ง"},
+  {name:"ปลาแช่แข็ง",category:"อาหารแช่แข็ง"}
+];
+
+let selected = "ทั้งหมด";
+const cats = ["ทั้งหมด",...new Set(items.map(x=>x.category))];
+
+function render(){
+  const q=document.getElementById("search").value.toLowerCase();
+  document.getElementById("categories").innerHTML=cats.map(c=>
+    `<button class="${selected===c?'active':''}" onclick="choose('${c}')">${c}</button>`
+  ).join("");
+
+  const filtered=items.filter(x=>
+    (selected==="ทั้งหมด"||x.category===selected)&&
+    x.name.toLowerCase().includes(q)
+  );
+
+  document.getElementById("products").innerHTML=filtered.map(x=>`
+    <div class="product">
+      <h3>${x.name}</h3>
+      <p>${x.category}</p>
+      <div class="price">สอบถามราคา</div>
+      <button onclick="copyName('${x.name}')">คัดลอกชื่อสินค้า</button>
+    </div>
+  `).join("") || "<p>ไม่พบสินค้าที่ค้นหา</p>";
+}
+
+function choose(c){selected=c;render()}
+function copyName(name){
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(name)
+      .then(()=>alert("คัดลอกชื่อสินค้าแล้ว: "+name))
+      .catch(()=>alert("สินค้า: "+name));
+  }else{
+    alert("สินค้า: "+name);
+  }
+}
+render();
+</script>
+</body>
+</html>
